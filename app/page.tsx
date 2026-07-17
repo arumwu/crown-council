@@ -266,6 +266,69 @@ const PROTECTOR: CouncilMember = {
     "You are the Lord Protector, empowered to rule in the sovereign's stead. Consider strategy, finance, risk, people, and execution, then issue one direct decision with conditions, first actions, and a clear point at which to reverse course.",
 };
 
+const CHARACTER_DOSSIERS: Record<string, { zh: string; en: string }> = {
+  chancellor: {
+    zh: "他替王冠把混亂切成真正的選擇：哪一件事必須現在決定，哪一件事可以晚些再說。語氣總是優雅，結論卻往往比劍更鋒利。",
+    en: "He cuts confusion into the real choice: what must be decided now, and what can wait. His manner is graceful; his conclusion is usually sharper than a blade.",
+  },
+  treasurer: {
+    zh: "她不反對野心，只反對沒有價碼的野心。每當滿堂被遠景迷住，她會安靜地問：若這一步錯了，王國還剩下什麼？",
+    en: "She does not oppose ambition, only ambition without a price. When the chamber falls in love with a vision, she asks what the realm still owns if the step proves wrong.",
+  },
+  marshal: {
+    zh: "他把每個市場、盟友與時機都看成地形。不是最快的人贏，而是先找到窄門、知道何時集中兵力的人贏。",
+    en: "He sees every market, ally, and moment as terrain. Victory belongs not to the fastest, but to the one who finds the narrow gate and knows when to concentrate force.",
+  },
+  spymaster: {
+    zh: "他從不把好消息當證據。密探總管總在問誰會攻擊這個計畫、哪個假設最容易崩塌，以及第一個壞訊號會從哪裡傳回。",
+    en: "He never mistakes good news for evidence. The Spymaster asks who will attack the plan, which assumption breaks first, and where the first bad signal will arrive.",
+  },
+  justice: {
+    zh: "她知道一份漂亮的承諾，也可能是一紙日後要付代價的契約。首席大法官不只是說不，而是替冒險留下可以安全回家的路。",
+    en: "She knows that a beautiful promise can become an expensive obligation. The Chief Justice does not simply say no; she leaves risk a lawful road home.",
+  },
+  works: {
+    zh: "他不替王冠先蓋城堡。他先造一座能承重的小橋，讓想法必須面對真實使用者、真實依賴與真實的失敗。",
+    en: "He will not build the Crown a castle first. He builds one bridge that must carry weight, forcing an idea to meet real users, dependencies, and failure.",
+  },
+  chamberlain: {
+    zh: "他守護的不是華麗，而是信任。宮務大臣會追問：人民看見這件事時，會覺得自己被理解，還是被王室漂亮地說服？",
+    en: "He protects not ornament but trust. The Chamberlain asks whether people will feel understood when they meet a decision—or merely elegantly persuaded.",
+  },
+  envoy: {
+    zh: "她知道真正的否決者通常不在桌上。外交大臣找的是尚未被邀請的人、能交換的承諾，以及不用犧牲目標也能換來的支持。",
+    en: "She knows the real veto-holder is often absent from the table. The Envoy finds the uninvited party, the promise worth trading, and support bought without surrendering the aim.",
+  },
+  jester: {
+    zh: "他是唯一被允許嘲笑王冠的人，也因此最危險。弄臣把集體自信變成笑話，再把笑話變成一個誰也逃不掉的驗證。",
+    en: "He alone is licensed to mock the Crown, which makes him dangerous. The Jester turns collective confidence into a joke, then the joke into a test no one can evade.",
+  },
+  astronomer: {
+    zh: "他會用星辰談時機，但從不把命運當藉口。皇家天文官把潮流、採用曲線與注意力週期翻譯成一句務實的話：現在該動嗎？",
+    en: "He speaks of timing through the stars, never using fate as an excuse. The Astronomer translates cycles and adoption into one practical question: should the Crown move now?",
+  },
+  "queen-mother": {
+    zh: "她不急著贏一場爭論，只在乎這個家族十年後還能不能回頭。王太后看守名聲、退路與那些不該為了面子而被隱瞞的壞消息。",
+    en: "She does not hurry to win an argument; she asks whether the house can still turn back ten years hence. The Queen Mother guards legacy, retreat, and bad news hidden for pride.",
+  },
+  consort: {
+    zh: "她替不在場的人說話：要加班的人、要承受變動的人、會在夜裡收拾後果的人。王室伴侶提醒眾人，策略永遠會落到某些人的日常。",
+    en: "She speaks for those absent: the people who work late, bear change, and clear the consequence at night. The Consort reminds the court that strategy always lands in someone's daily life.",
+  },
+  favourite: {
+    zh: "他把奉承演得甜到令人不安。皇家寵臣不是來提供答案，而是讓君主親耳聽見一個沒有反對聲音的宮廷有多危險。",
+    en: "He makes flattery sweet enough to alarm. The Favourite is not there to answer, but to let the sovereign hear how dangerous a court without dissent sounds.",
+  },
+  "privy-seal": {
+    zh: "他擅長把壞消息包成好聽的字句。掌璽大臣的存在提醒每個人：訊息在通往王冠的路上，最容易被誰修飾，又最容易失去什麼。",
+    en: "He wraps bad news in pleasant language. The Privy Seal reminds the court how information is softened on its way to the Crown—and what disappears in the polishing.",
+  },
+  protector: {
+    zh: "當君主不想再等待共識，他便接過權柄。護國公不是更快的多數決，而是必須把條件、第一步與撤退點一起寫進裁決的人。",
+    en: "When the sovereign no longer waits for consensus, he takes the authority. The Protector is not a faster vote; he must write the conditions, first move, and retreat point into the ruling.",
+  },
+};
+
 const DEFAULT_SELECTED = ["chancellor", "treasurer", "spymaster", "jester"];
 const STORAGE_KEY = "crown-council.royal-keys.v1";
 const MAX_SCRIPT_ACTS = 6;
@@ -1172,6 +1235,59 @@ function CouncilPulse({ speeches, language }: { speeches: Speech[]; language: La
           </div>
         ))}
       </div>
+    </section>
+  );
+}
+
+function DossierCard({ member, language, behindCurtain = false }: { member: CouncilMember; language: Language; behindCurtain?: boolean }) {
+  const dossier = CHARACTER_DOSSIERS[member.id] ?? {
+    zh: `${member.titleZh}從自己的職責出發，替王冠看見其他席位容易忽略的後果。`,
+    en: `${member.name} speaks from a distinct duty, making the Crown see consequences the other seats can overlook.`,
+  };
+
+  return (
+    <article className={`dossier-card${behindCurtain ? " behind-curtain" : ""}`}>
+      <div className="dossier-portrait-wrap">
+        <img src={member.avatar} alt="" />
+        <span>{member.mark}</span>
+      </div>
+      <div className="dossier-copy">
+        <span className="eyebrow">{behindCurtain ? "Behind the arras · 帷幕後" : member.office}</span>
+        <h3>{member.name}</h3>
+        <strong>{member.titleZh}</strong>
+        <p>{language === "zh" ? dossier.zh : dossier.en}</p>
+      </div>
+    </article>
+  );
+}
+
+function CourtDossiers({ language }: { language: Language }) {
+  return (
+    <section className="court-dossiers" aria-label={language === "zh" ? "皇家樞密院人物卷宗" : "Royal Privy Council character dossiers"}>
+      <header className="dossiers-heading">
+        <div>
+          <span className="eyebrow">Meet the court · 人物卷宗</span>
+          <h2>{language === "zh" ? "認識這張長桌：每一席都在替不同的後果說話。" : "Meet the long table: every seat speaks for a different consequence."}</h2>
+        </div>
+        <span className="dossier-count">{COUNCIL.length + INTRIGUE.length + 1} {language === "zh" ? "位宮廷人物" : "court figures"}</span>
+      </header>
+      <p className="dossiers-intro">{language === "zh"
+        ? "這不是一排可替換的模型按鈕。每個人都有偏見、盲點與不得不履行的責任；正因如此，他們才會在同一個旨意前說出不一樣的話。"
+        : "This is not a row of interchangeable model buttons. Each figure has a bias, a blind spot, and a duty they cannot abandon—so the same decree earns different counsel."}</p>
+
+      <div className="dossier-grid">
+        {COUNCIL.map((member) => <DossierCard key={member.id} member={member} language={language} />)}
+      </div>
+
+      <details className="behind-curtain-dossiers" open>
+        <summary>
+          <span>{language === "zh" ? "帷幕後的五席：不是每一種權力都坐在正式議桌上。" : "Five voices behind the arras: not every power sits at the formal table."}</span>
+          <i aria-hidden="true">⌄</i>
+        </summary>
+        <div className="dossier-grid intrigue-dossier-grid">
+          {[...INTRIGUE, PROTECTOR].map((member) => <DossierCard key={member.id} member={member} language={language} behindCurtain />)}
+        </div>
+      </details>
     </section>
   );
 }
@@ -2163,14 +2279,17 @@ export default function Home() {
             </div>
 
             {!hasScript && speeches.length === 0 && !chronicle ? (
-              <div className="empty-chamber">
-                <span className="eyebrow">{language === "zh" ? "王朝靜候第一道旨意" : "The dynasty awaits its first decree"}</span>
-                <h1>{language === "zh" ? <>一紙御前旨意。<br />六幕王朝故事。</> : <>One decree.<br />A dynasty in six acts.</>}</h1>
-                <p>{language === "zh"
-                  ? "把真正困難的決定放上圓桌。大臣會先揣測君主未說出口的心事，再各自進言；你可以繼續追問、追加條件，最後才把整段對話交給史官寫成王朝故事。"
-                  : "Place a difficult decision before the Crown. Each office first wonders what the sovereign leaves unsaid, then offers counsel. Continue the conversation, add conditions, and only at the end give the whole script to the Chronicler."}</p>
-                <div className="empty-rule"><span>⚜</span></div>
-              </div>
+              <>
+                <div className="empty-chamber">
+                  <span className="eyebrow">{language === "zh" ? "王朝靜候第一道旨意" : "The dynasty awaits its first decree"}</span>
+                  <h1>{language === "zh" ? <>一紙御前旨意。<br />六幕王朝故事。</> : <>One decree.<br />A dynasty in six acts.</>}</h1>
+                  <p>{language === "zh"
+                    ? "把真正困難的決定放上圓桌。大臣會先揣測君主未說出口的心事，再各自進言；你可以繼續追問、追加條件，最後才把整段對話交給史官寫成王朝故事。"
+                    : "Place a difficult decision before the Crown. Each office first wonders what the sovereign leaves unsaid, then offers counsel. Continue the conversation, add conditions, and only at the end give the whole script to the Chronicler."}</p>
+                  <div className="empty-rule"><span>⚜</span></div>
+                </div>
+                <CourtDossiers language={language} />
+              </>
             ) : (
               <div className="proceedings">
                 {royalTurns.map((royalTurn) => {

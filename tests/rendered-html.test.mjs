@@ -24,6 +24,8 @@ test("server-renders the Crown Council chamber", async () => {
   assert.match(html, /Crown Council/);
   assert.match(html, /一紙御前旨意/);
   assert.match(html, /六幕王朝故事/);
+  assert.match(html, /Meet the court · 人物卷宗/);
+  assert.match(html, /不是一排可替換的模型按鈕/);
   assert.match(html, /Summon Council/);
   assert.match(html, /Demo/);
   assert.match(html, /Council seated/);
@@ -58,6 +60,8 @@ test("keeps key handling local and preserves third-party notices", async () => {
   assert.match(page, /Chronicle of the Dynasty · 王朝故事/);
   assert.match(page, /drawDynastyMural/);
   assert.match(page, /Paint dynasty fresco/);
+  assert.match(page, /CHARACTER_DOSSIERS/);
+  assert.match(page, /CourtDossiers/);
   assert.match(page, /sealed first-round opinion/);
   assert.match(page, /createDecreePng/);
   assert.match(page, /navigator\.canShare/);
