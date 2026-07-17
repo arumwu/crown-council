@@ -20,18 +20,20 @@ test("server-renders the Crown Council chamber", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Crown Council｜皇家樞密院 — A dynasty in six acts<\/title>/i);
+  assert.match(html, /<title>Crown Council｜皇家樞密院 — A royal chronicle in six acts<\/title>/i);
   assert.match(html, /Crown Council/);
-  assert.match(html, /一紙御前旨意/);
-  assert.match(html, /六幕王朝故事/);
+  assert.match(html, /一則王室提問/);
+  assert.match(html, /六幕皇家紀事/);
   assert.match(html, /Meet the court · 人物卷宗/);
   assert.match(html, /不是一排可替換的模型按鈕/);
   assert.match(html, /Summon Council/);
+  assert.match(html, /Murder mystery · 單人 AI 劇本殺/);
   assert.match(html, /Demo/);
   assert.match(html, /Council seated/);
   assert.match(html, /Crown tension/);
   assert.match(html, /Open Debate/);
   assert.doesNotMatch(html, /<footer\b|Joanna8521|github\.com\/Joanna8521/i);
+  assert.doesNotMatch(html, /陛下|皇上|御前|御璽|天子|王朝|旨意|准奏|奏報/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/i);
 });
 
@@ -57,9 +59,17 @@ test("keeps key handling local and preserves third-party notices", async () => {
   assert.match(page, /Court Aside · 內心戲/);
   assert.match(page, /buildSessionScript/);
   assert.match(page, /endReign/);
-  assert.match(page, /Chronicle of the Dynasty · 王朝故事/);
+  assert.match(page, /createMysteryCase/);
+  assert.match(page, /createMysteryRuntime/);
+  assert.match(page, /mysteryPublicContext/);
+  assert.match(page, /mysteryGameMasterContext/);
+  assert.match(page, /agentMemoryContext/);
+  assert.match(page, /demoMysteryLens/);
+  assert.match(page, /MysteryCaseFile/);
+  assert.match(page, /MysteryVerdict/);
+  assert.match(page, /Chronicle of the Royal House · 皇家紀事/);
   assert.match(page, /drawDynastyMural/);
-  assert.match(page, /Paint dynasty fresco/);
+  assert.match(page, /Paint royal fresco/);
   assert.match(page, /CHARACTER_DOSSIERS/);
   assert.match(page, /CourtDossiers/);
   assert.match(page, /sealed first-round opinion/);
@@ -67,8 +77,11 @@ test("keeps key handling local and preserves third-party notices", async () => {
   assert.match(page, /navigator\.canShare/);
   assert.doesNotMatch(page, /dangerouslySetInnerHTML/);
   assert.doesNotMatch(page, /Joanna8521|github\.com\/Joanna8521/i);
+  assert.doesNotMatch(page, /陛下|皇上|御前|御璽|天子|王朝|旨意|准奏|奏報/);
   assert.doesNotMatch(readme, /Joanna8521|github\.com\/Joanna8521/i);
-  assert.match(readme, /一個瀏覽器分頁就是一個王朝/);
+  assert.doesNotMatch(readme, /陛下|皇上|御前|御璽|天子|王朝|旨意|准奏|奏報/);
+  assert.match(readme, /一個瀏覽器分頁就是一次王室議程或一宗案件/);
+  assert.match(readme, /私密性邊界/);
   assert.match(readme, /Google AI Studio/);
   assert.match(readme, /歐洲濕壁畫/);
   assert.match(readme, /LICENSE/);

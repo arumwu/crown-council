@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import "./globals.css";
 
 const description =
-  "Bring a decision before a European royal council, continue the conversation across six acts, then leave with a dynasty story and a local fresco.";
+  "Bring a decision before a European royal council, continue the conversation across six acts, then leave with a royal chronicle and a local fresco.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase,
-    title: "Crown Council｜皇家樞密院 — A dynasty in six acts",
+    title: "Crown Council｜皇家樞密院 — A royal chronicle in six acts",
     description,
     applicationName: "Crown Council",
     keywords: ["AI council", "decision making", "multi-model AI", "privy council"],
@@ -24,13 +24,13 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     openGraph: {
       type: "website",
-      title: "Crown Council｜皇家樞密院 — A dynasty in six acts",
+      title: "Crown Council｜皇家樞密院 — A royal chronicle in six acts",
       description,
       images: [{ url: "/og.png", width: 1672, height: 941, alt: "Crown Council gathered in a royal chamber" }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Crown Council｜皇家樞密院 — A dynasty in six acts",
+      title: "Crown Council｜皇家樞密院 — A royal chronicle in six acts",
       description,
       images: ["/og.png"],
     },
