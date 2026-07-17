@@ -1,0 +1,53 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
+async function render() {
+  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
+  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
+  const { default: worker } = await import(workerUrl.href);
+
+  return worker.fetch(
+    new Request("http://localhost/", { headers: { accept: "text/html" } }),
+    { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
+    { waitUntil() {}, passThroughOnException() {} },
+  );
+}
+
+test("server-renders the Crown Council chamber", async () => {
+  const response = await render();
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
+
+  const html = await response.text();
+  assert.match(html, /<title>Crown Council 皇家樞密院 — A court of minds<\/title>/i);
+  assert.match(html, /Crown Council/);
+  assert.match(html, /One question/);
+  assert.match(html, /Summon Council/);
+  assert.match(html, /Demo/);
+  assert.doesNotMatch(html, /<footer\b|Joanna8521|github\.com\/Joanna8521/i);
+  assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/i);
+});
+
+test("keeps key handling local and preserves third-party notices", async () => {
+  const [page, readme, licence, notice, packageJson] = await Promise.all([
+    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../README.md", import.meta.url), "utf8"),
+    readFile(new URL("../LICENSE", import.meta.url), "utf8"),
+    readFile(new URL("../NOTICE", import.meta.url), "utf8"),
+    readFile(new URL("../package.json", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(page, /window\.localStorage/);
+  assert.match(page, /api\.openai\.com/);
+  assert.match(page, /api\.anthropic\.com/);
+  assert.match(page, /generativelanguage\.googleapis\.com/);
+  assert.doesNotMatch(page, /dangerouslySetInnerHTML/);
+  assert.doesNotMatch(page, /Joanna8521|github\.com\/Joanna8521/i);
+  assert.doesNotMatch(readme, /Joanna8521|github\.com\/Joanna8521/i);
+  assert.match(readme, /LICENSE/);
+  assert.match(readme, /NOTICE/);
+  assert.match(licence, /Copyright \(c\) 2026 JWang/);
+  assert.match(notice, /Original code and selected\s+portrait assets/);
+  assert.match(packageJson, /"name": "crown-council"/);
+});
