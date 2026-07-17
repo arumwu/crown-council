@@ -48,7 +48,7 @@ Default model IDs can be edited in Royal Keys:
 
 - OpenAI: `gpt-5-mini`
 - Anthropic: `claude-sonnet-4-6`
-- Google: `gemini-2.5-flash`
+- Google: `gemini-3.1-flash-lite` (default; transient errors retry automatically)
 
 Provider availability, browser policies, model access, and pricing remain subject to each provider’s current terms.
 

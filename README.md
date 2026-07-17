@@ -84,7 +84,7 @@ Crown Council 不是只會附和使用者的單一聊天機器人。它把同一
 
 - OpenAI：`gpt-5-mini`
 - Anthropic：`claude-sonnet-4-6`
-- Google：`gemini-2.5-flash`
+- Google：`gemini-3.1-flash-lite`（預設；暫時性錯誤會自動重試）
 
 模型是否可用、帳號權限、價格與瀏覽器政策，以各供應商當下規則為準。
 

@@ -42,6 +42,9 @@ test("keeps key handling local and preserves third-party notices", async () => {
   assert.match(page, /api\.openai\.com/);
   assert.match(page, /api\.anthropic\.com/);
   assert.match(page, /generativelanguage\.googleapis\.com/);
+  assert.match(page, /DEFAULT_GEMINI_MODEL = "gemini-3\.1-flash-lite"/);
+  assert.match(page, /response\.status === 429/);
+  assert.match(page, /GEMINI_FALLBACK_WINDOW_MS/);
   assert.doesNotMatch(page, /dangerouslySetInnerHTML/);
   assert.doesNotMatch(page, /Joanna8521|github\.com\/Joanna8521/i);
   assert.doesNotMatch(readme, /Joanna8521|github\.com\/Joanna8521/i);

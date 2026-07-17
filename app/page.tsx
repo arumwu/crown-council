@@ -36,14 +36,35 @@ const PROVIDERS: Record<Provider, { label: string; short: string; placeholder: s
   gemini: { label: "Google", short: "Gemini", placeholder: "AIza…" },
 };
 
+const DEFAULT_GEMINI_MODEL = "gemini-3.1-flash-lite";
+const GEMINI_QUALITY_MODEL = "gemini-3.5-flash";
+const GEMINI_FALLBACK_WINDOW_MS = 5 * 60 * 1000;
+const GEMINI_DEFAULT_MIGRATION_KEY = "crown-council:gemini-default:2026-07";
+let geminiFallbackUntil = 0;
+
 const DEFAULT_SETTINGS: ProviderSettings = {
   keys: { openai: "", anthropic: "", gemini: "" },
   models: {
     openai: "gpt-5-mini",
     anthropic: "claude-sonnet-4-6",
-    gemini: "gemini-2.5-flash",
+    gemini: DEFAULT_GEMINI_MODEL,
   },
 };
+
+const GEMINI_MODEL_MIGRATIONS: Record<string, string> = {
+  "gemini-2.5-flash": DEFAULT_GEMINI_MODEL,
+  "models/gemini-2.5-flash": DEFAULT_GEMINI_MODEL,
+};
+
+function restoreSettings(parsed: Partial<ProviderSettings>): ProviderSettings {
+  const models = { ...DEFAULT_SETTINGS.models, ...(parsed.models ?? {}) };
+  models.gemini = GEMINI_MODEL_MIGRATIONS[models.gemini] ?? models.gemini;
+
+  return {
+    keys: { ...DEFAULT_SETTINGS.keys, ...(parsed.keys ?? {}) },
+    models,
+  };
+}
 
 const COUNCIL: CouncilMember[] = [
   {
@@ -405,29 +426,60 @@ async function* streamModel({
     return;
   }
 
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
-    {
-      method: "POST",
-      signal,
-      headers: {
-        "content-type": "application/json",
-        "x-goog-api-key": apiKey,
+  const requestedModel = GEMINI_MODEL_MIGRATIONS[model] ?? model;
+  const useFallbackNow = requestedModel === GEMINI_QUALITY_MODEL && Date.now() < geminiFallbackUntil;
+  const attempts = useFallbackNow
+    ? [DEFAULT_GEMINI_MODEL, DEFAULT_GEMINI_MODEL, DEFAULT_GEMINI_MODEL]
+    : requestedModel === GEMINI_QUALITY_MODEL
+      ? [GEMINI_QUALITY_MODEL, DEFAULT_GEMINI_MODEL, DEFAULT_GEMINI_MODEL]
+      : [requestedModel, requestedModel, requestedModel];
+  let lastError = new Error("Gemini did not return a response.");
+
+  for (let attempt = 0; attempt < attempts.length; attempt += 1) {
+    if (attempt > 0) {
+      const backoff = 700 * 2 ** (attempt - 1) + Math.floor(Math.random() * 300);
+      await wait(backoff, signal);
+    }
+
+    const activeModel = attempts[attempt];
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(activeModel)}:streamGenerateContent?alt=sse`,
+      {
+        method: "POST",
+        signal,
+        headers: {
+          "content-type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: system }] },
+          contents: [{ role: "user", parts: [{ text: user }] }],
+          generationConfig: { maxOutputTokens: 850 },
+        }),
       },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: system }] },
-        contents: [{ role: "user", parts: [{ text: user }] }],
-        generationConfig: { maxOutputTokens: 850 },
-      }),
-    },
-  );
-  if (!response.ok) throw await readApiError(response);
-  for await (const event of sseJson(response)) {
-    const text = event?.candidates?.[0]?.content?.parts
-      ?.map((part: { text?: string }) => part.text ?? "")
-      .join("");
-    if (text) yield String(text);
+    );
+
+    if (!response.ok) {
+      lastError = await readApiError(response);
+      const retryable = response.status === 408 || response.status === 429 || response.status >= 500;
+      if (!retryable) throw lastError;
+      if (activeModel === GEMINI_QUALITY_MODEL) {
+        geminiFallbackUntil = Date.now() + GEMINI_FALLBACK_WINDOW_MS;
+      }
+      if (attempt === attempts.length - 1) throw lastError;
+      continue;
+    }
+
+    for await (const event of sseJson(response)) {
+      const text = event?.candidates?.[0]?.content?.parts
+        ?.map((part: { text?: string }) => part.text ?? "")
+        .join("");
+      if (text) yield String(text);
+    }
+    return;
   }
+
+  throw lastError;
 }
 
 function KeysDialog({
@@ -603,11 +655,19 @@ export default function Home() {
       const stored = window.localStorage.getItem(STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored) as Partial<ProviderSettings>;
+        const adoptReliableDefault =
+          !window.localStorage.getItem(GEMINI_DEFAULT_MIGRATION_KEY) &&
+          parsed.models?.gemini === GEMINI_QUALITY_MODEL;
+        const restored = restoreSettings({
+          ...parsed,
+          models: adoptReliableDefault
+            ? { ...DEFAULT_SETTINGS.models, ...parsed.models, gemini: DEFAULT_GEMINI_MODEL }
+            : parsed.models,
+        });
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(restored));
+        window.localStorage.setItem(GEMINI_DEFAULT_MIGRATION_KEY, "done");
         frame = window.requestAnimationFrame(() => {
-          setSettings({
-            keys: { ...DEFAULT_SETTINGS.keys, ...(parsed.keys ?? {}) },
-            models: { ...DEFAULT_SETTINGS.models, ...(parsed.models ?? {}) },
-          });
+          setSettings(restored);
         });
       }
     } catch {
