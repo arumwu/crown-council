@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import "./globals.css";
 
 const description =
-  "Crown Council 皇家樞密院：把複雜問題交給多位 AI 議會成員分析、辯論，再取得一份清楚可行的皇家議政紀錄。";
+  "Bring a decision before a European royal council, continue the conversation across six acts, then leave with a dynasty story and a local fresco.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase,
-    title: "Crown Council 皇家樞密院 — A court of minds",
+    title: "Crown Council｜皇家樞密院 — A dynasty in six acts",
     description,
     applicationName: "Crown Council",
     keywords: ["AI council", "decision making", "multi-model AI", "privy council"],
@@ -24,13 +24,13 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     openGraph: {
       type: "website",
-      title: "Crown Council 皇家樞密院 — A court of minds",
+      title: "Crown Council｜皇家樞密院 — A dynasty in six acts",
       description,
       images: [{ url: "/og.png", width: 1672, height: 941, alt: "Crown Council gathered in a royal chamber" }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Crown Council 皇家樞密院 — A court of minds",
+      title: "Crown Council｜皇家樞密院 — A dynasty in six acts",
       description,
       images: ["/og.png"],
     },

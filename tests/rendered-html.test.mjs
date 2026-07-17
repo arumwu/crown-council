@@ -20,9 +20,10 @@ test("server-renders the Crown Council chamber", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Crown Council(?: 皇家樞密院)? — A court of minds<\/title>/i);
+  assert.match(html, /<title>Crown Council｜皇家樞密院 — A dynasty in six acts<\/title>/i);
   assert.match(html, /Crown Council/);
-  assert.match(html, /One question/);
+  assert.match(html, /一紙御前旨意/);
+  assert.match(html, /六幕王朝故事/);
   assert.match(html, /Summon Council/);
   assert.match(html, /Demo/);
   assert.match(html, /Council seated/);

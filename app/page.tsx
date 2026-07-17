@@ -2164,12 +2164,11 @@ export default function Home() {
 
             {!hasScript && speeches.length === 0 && !chronicle ? (
               <div className="empty-chamber">
-                <span className="eyebrow">The chamber awaits</span>
-                <h1>One question.<br />A court of minds.</h1>
-                <p>
-                  Place a difficult decision before the Crown. Every office speaks from a different duty,
-                  challenges the others, and leaves a record for each act of your unfolding reign.
-                </p>
+                <span className="eyebrow">{language === "zh" ? "王朝靜候第一道旨意" : "The dynasty awaits its first decree"}</span>
+                <h1>{language === "zh" ? <>一紙御前旨意。<br />六幕王朝故事。</> : <>One decree.<br />A dynasty in six acts.</>}</h1>
+                <p>{language === "zh"
+                  ? "把真正困難的決定放上圓桌。大臣會先揣測君主未說出口的心事，再各自進言；你可以繼續追問、追加條件，最後才把整段對話交給史官寫成王朝故事。"
+                  : "Place a difficult decision before the Crown. Each office first wonders what the sovereign leaves unsaid, then offers counsel. Continue the conversation, add conditions, and only at the end give the whole script to the Chronicler."}</p>
                 <div className="empty-rule"><span>⚜</span></div>
               </div>
             ) : (
