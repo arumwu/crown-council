@@ -52,6 +52,21 @@ Default model IDs can be edited in Royal Keys:
 
 Provider availability, browser policies, model access, and pricing remain subject to each provider’s current terms.
 
+## Get a Google Gemini API key for the free tier
+
+Of the three providers supported by Crown Council, Google Gemini is currently the easiest way to begin at no cost. Google offers a **Gemini Developer API Free Tier**, and the default `gemini-3.1-flash-lite` model has free-tier availability. Eligibility, regions, rate limits, and daily quotas vary by account, project, and current Google policy; free does not mean permanent or unlimited.
+
+1. Open [Google AI Studio API Keys](https://aistudio.google.com/apikey), sign in, and accept the terms.
+2. AI Studio may create a default project and key for a new user. Otherwise, choose **Create API key** and create or select a Google Cloud project.
+3. Copy the generated key and treat it like a password.
+4. Open the [Crown Council live site](https://crown-council.arum-wu.chatgpt.site), then select **Royal Keys**.
+5. Paste the key under **Google Gemini**, keep `gemini-3.1-flash-lite` as the model, and select **Seal & save**.
+6. Return to the chamber and select **Live AI** and **Google**.
+
+Each councillor uses one model request and the Royal Chronicler uses one more, so a smaller council preserves free quota. Temporary `429` and `503` responses retry automatically, but exhausted quota or sustained high demand may still require waiting. Check Google’s current [pricing](https://ai.google.dev/gemini-api/docs/pricing) and [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits).
+
+Google states that free-tier content may be used to improve its products. Do not submit confidential, personal, or otherwise sensitive data. Google’s [API key security guidance](https://ai.google.dev/gemini-api/docs/api-key) also advises against exposing long-lived keys in production client-side applications. Crown Council’s BYOK flow is intended for personal experimentation; use a separate low-risk key, never share it, and revoke it immediately if it may have leaked.
+
 ## Project shape
 
 - `app/page.tsx` contains the council roster, Demo engine, browser streaming adapters, and interactive chamber.

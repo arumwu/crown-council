@@ -88,6 +88,27 @@ Crown Council 不是只會附和使用者的單一聊天機器人。它把同一
 
 模型是否可用、帳號權限、價格與瀏覽器政策，以各供應商當下規則為準。
 
+## 免費申請 Google Gemini API key
+
+在本專案支援的三家供應商中，Google Gemini 目前是最適合零成本開始試玩的選項。Google 官方提供 **Gemini Developer API Free Tier**，而本專案預設的 `gemini-3.1-flash-lite` 也列有免費層；但免費資格、可用地區、速率限制與每日額度會依帳號、專案及 Google 當下政策而異，並不代表永久或無限免費。
+
+申請與設定方式：
+
+1. 開啟 [Google AI Studio 的 API Keys 頁面](https://aistudio.google.com/apikey)，登入 Google 帳號並接受服務條款。
+2. 初次使用者可能會由 AI Studio 自動建立預設專案與 API key；若沒有，請選擇 **Create API key**，再建立或選取一個 Google Cloud 專案。
+3. 複製新產生的 key。它通常以 `AIza` 開頭，請把它當成密碼保管。
+4. 開啟 [Crown Council 線上站](https://crown-council.arum-wu.chatgpt.site)，點選右上角 **Royal Keys／皇家金鑰**。
+5. 在 **Google Gemini** 欄位貼上 key，模型保留為 `gemini-3.1-flash-lite`，再按 **Seal & save**。
+6. 回到議政廳，選擇 **Live AI** 與 **Google**，即可召集議會。
+
+使用免費層前請注意：
+
+- Crown Council 每位議會成員會各送出一次模型請求，皇家編年史官還會再送出一次；想節省額度時，請減少召集人數。
+- 遇到 `429` 或 `503` 時，程式會自動重試暫時性錯誤；若免費額度已用完或服務仍在高峰，仍需稍後再試。
+- 依 [Google 官方定價說明](https://ai.google.dev/gemini-api/docs/pricing)，免費層提交的內容可能被用於改善 Google 產品。請勿輸入客戶資料、商業機密、個資或其他敏感資訊。
+- 速率與每日額度請以 [Google AI Studio 顯示的目前限制](https://ai.google.dev/gemini-api/docs/rate-limits) 為準。
+- Google 的 [API key 安全指引](https://ai.google.dev/gemini-api/docs/api-key) 建議不要在正式的前端應用程式中暴露長期金鑰。本站的 BYOK 模式適合個人試玩；請使用獨立、低風險的 key，勿公開分享，若疑似外洩請立即撤銷並重建。
+
 ## API key 與隱私
 
 Live AI 使用的 API key 只儲存在目前瀏覽器的 `localStorage`，並由瀏覽器直接送往使用者選擇的官方模型供應商。本專案沒有接收、代理或保存金鑰的自有伺服器端點。
