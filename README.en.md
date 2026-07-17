@@ -12,10 +12,14 @@ Present one difficult decision. The Lord Chancellor, Treasurer, Spymaster, Jeste
 
 - A complete no-key Demo mode with staged council speeches and a Royal Chronicle.
 - Live browser-to-provider streaming for OpenAI, Anthropic, and Google Gemini.
+- A sealed first round where each office reasons independently before seeing the chamber.
+- Optional Open Debate that returns the two most divided voices for cross-examination, adding at most two Live AI calls.
+- A living council table with candlelit active seats, stance signals, and a Crown tension meter.
 - A selectable roster spanning strategy, finance, competition, legal, technical, diplomatic, red-team, and dissenting duties.
 - Optional Court Intrigue voices that expose legacy pressure, human cost, flattery, and filtered truth.
 - Traditional Chinese and English proceedings.
 - A “Rule in My Stead” path where the Lord Protector issues a direct conditional ruling.
+- A sovereign decision ritual: Approve, Amend, Reject, or Postpone, then stamp, download, or share a Royal Decree image.
 - Responsive desktop and mobile layouts.
 
 This release is intentionally one European royal world. Its terminology, prompts, interaction model, responsive interface, Demo engine, and Codex Sites runtime were rebuilt for Crown Council.
@@ -51,6 +55,8 @@ Default model IDs can be edited in Royal Keys:
 - Google: `gemini-3.1-flash-lite` (default; transient errors retry automatically)
 
 Provider availability, browser policies, model access, and pricing remain subject to each provider’s current terms.
+
+Each selected office uses one first-round request and the Royal Chronicler uses one more. Enabling **Open Debate** adds at most two requests; turn it off when preserving free quota matters more than cross-examination.
 
 ## Get a Google Gemini API key for the free tier
 

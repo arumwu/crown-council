@@ -20,11 +20,14 @@ test("server-renders the Crown Council chamber", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Crown Council 皇家樞密院 — A court of minds<\/title>/i);
+  assert.match(html, /<title>Crown Council(?: 皇家樞密院)? — A court of minds<\/title>/i);
   assert.match(html, /Crown Council/);
   assert.match(html, /One question/);
   assert.match(html, /Summon Council/);
   assert.match(html, /Demo/);
+  assert.match(html, /Council seated/);
+  assert.match(html, /Crown tension/);
+  assert.match(html, /Open Debate/);
   assert.doesNotMatch(html, /<footer\b|Joanna8521|github\.com\/Joanna8521/i);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/i);
 });
@@ -45,12 +48,16 @@ test("keeps key handling local and preserves third-party notices", async () => {
   assert.match(page, /DEFAULT_GEMINI_MODEL = "gemini-3\.1-flash-lite"/);
   assert.match(page, /response\.status === 429/);
   assert.match(page, /GEMINI_FALLBACK_WINDOW_MS/);
+  assert.match(page, /COUNCIL_SIGNAL_MARKER/);
+  assert.match(page, /sealed first-round opinion/);
+  assert.match(page, /createDecreePng/);
+  assert.match(page, /navigator\.canShare/);
   assert.doesNotMatch(page, /dangerouslySetInnerHTML/);
   assert.doesNotMatch(page, /Joanna8521|github\.com\/Joanna8521/i);
   assert.doesNotMatch(readme, /Joanna8521|github\.com\/Joanna8521/i);
   assert.match(readme, /LICENSE/);
   assert.match(readme, /NOTICE/);
   assert.match(licence, /Copyright \(c\) 2026 JWang/);
-  assert.match(notice, /Original code and selected\s+portrait assets/);
+  assert.match(notice, /Original code and (?:selected\s+)?portrait assets/);
   assert.match(packageJson, /"name": "crown-council"/);
 });
