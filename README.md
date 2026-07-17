@@ -1,172 +1,85 @@
 # Crown Council｜皇家樞密院
 
-**以多家 AI 模型組成的歐洲皇家樞密院決策系統。**
+一個歐洲皇室風格的多模型議政室。你不是只問一次問題，而是把一個決策演成一齣只存在目前分頁的宮廷劇：君主下旨、大臣分別陳詞、君主可以繼續追問，最後由皇家編年史官寫成王朝故事。
 
-把一個難以獨自判斷的問題呈進皇家議政廳。不同職責的議會成員會依序分析、互相反駁，最後由皇家編年史官整理成可帶走的《皇家議政紀錄》，留下明確裁決、條件與下一步行動。
+## 中文說明
 
-[線上體驗](https://crown-council.arum-wu.chatgpt.site) · [English README](README.en.md)
+### 這個網站怎麼玩
 
-![Crown Council 皇家樞密院](public/og.png)
+1. 先選擇大臣。每個職位從不同責任出發，例如國庫、策略、情報、法律、工程、外交或反方顧問。
+2. 在「御前議題」輸入你真正想討論的事。沒有 API key 也可以先用 Demo 模式。
+3. 每位大臣會先看到一段 **Court Aside／內心戲**：他猜測君主可能在害怕、尋找、試探或沒有說出口的事。這一段明確標示為「推測，不是事實」，不會假裝知道你的真實想法。
+4. 大臣正式陳詞後，會留下該幕的「皇家議政紀錄」。你可以在輸入框繼續補充條件、回應大臣或改變方向，開啟下一幕。
+5. 最多六幕。按下「結束王朝」，皇家編年史官會以整段劇本寫出一篇完整的虛構王朝故事。
+6. 故事完成後可以按「繪製王朝壁畫」。它會在你的瀏覽器內把這次劇本畫成歐洲濕壁畫風格 PNG，可直接下載；不會再呼叫圖片模型，也不會增加圖片 API 費用。
 
-## 這個專案是什麼？
+### 一次對話就是一齣劇本
 
-Crown Council 不是只會附和使用者的單一聊天機器人。它把同一個問題交給多個立場不同的角色：有人負責策略、有人守住預算、有人找法律風險、有人模擬對手攻擊，也有人專門拆穿集體盲點。
+這個版本**不使用資料庫，也不儲存議政內容**。一個瀏覽器分頁就是一個王朝；重新整理、關閉分頁或開始新王朝後，劇本就結束。只有你自行輸入的 API key 會依瀏覽器機制保存在 `localStorage`，讓你下次不用重新貼上。
 
-目前版本已統一為**純歐洲皇室世界觀**。角色名稱、介面、提示詞、流程、視覺與輸出紀錄都已重新整理為歐洲皇家樞密院系統。
+### Google Gemini 免費試用與 API key
 
-## 主要功能
+Google 的 Gemini 通常是最方便先試玩的 Live AI 選項：
 
-| 功能 | 說明 |
-| --- | --- |
-| 零金鑰 Demo | 不設定 API key 也能完整體驗議會發言與皇家議政紀錄。 |
-| Live AI | 直接串流使用 OpenAI、Anthropic Claude 或 Google Gemini。 |
-| 自選議會 | 每次可召集最多六位成員，控制分析角度、等待時間與 API 成本。 |
-| 盲審陳詞 | 第一輪意見彼此密封，避免先發言者帶動其餘角色。 |
-| 公開交鋒 | 可讓歧見最深的兩席進行第二輪答辯；Live AI 最多追加兩次請求。 |
-| 活的議政桌 | 發言席會點亮燭火，並以支持、有條件與反對標示議會陣營。 |
-| 王冠分歧儀表 | 即時整理支持度、信心、風險、可逆性與議會緊張程度。 |
-| 宮廷勢力介入 | 可選擇讓王太后、王室伴侶、皇家寵臣或掌璽大臣從帷幕後介入。 |
-| 代為裁決 | 使用「由護國公代為裁決」，直接取得附帶條件與退出機制的結論。 |
-| 雙語議政 | 支援繁體中文與英文輸出。 |
-| 皇家議政紀錄 | 自動彙整御前議題、各方主張、衝突點、皇家裁決與首要行動。 |
-| 御璽裁決 | 使用者可選擇准奏、修訂、駁回或暫緩，下載或分享皇家法令圖片。 |
-| 響應式介面 | 桌面、平板與手機都能操作，並支援鍵盤與減少動態效果偏好。 |
+1. 前往 [Google AI Studio](https://aistudio.google.com/)，登入 Google 帳號。
+2. 選擇 **Get API key**，建立或選擇一個 Google Cloud 專案，然後建立金鑰。
+3. 回到 Crown Council，點右上角 **Royal Keys／皇家金鑰**，把 key 貼到 Google 欄位並儲存。
+4. 切到 **Live AI**，Provider 選 Google；預設模型是 `gemini-3.1-flash-lite`。
 
-## 議會角色
+免費額度、可用模型、區域、帳號資格與流量限制都由 Google 當下政策決定。若收到高需求或暫時不可用訊息，稍後再試；Crown Council 會對暫時性錯誤重試，並在品質模型忙碌時改用較可靠的預設模型。請只使用受限或低額度的 key，絕不要把 key 貼進 GitHub、Issue 或聊天室。
 
-| 英文職銜 | 中文職銜 | 現代決策職責 |
-| --- | --- | --- |
-| Lord Chancellor | 皇家大法官 | 全局策略、拆解問題、定義真正需要裁決之處 |
-| Lord High Treasurer | 國庫大臣 | 預算、報酬、現金風險與停損線 |
-| Marshal of the Realm | 王國統帥 | 競爭態勢、進場順序與速度優勢 |
-| Royal Spymaster | 皇家密探總管 | 紅隊推演、隱藏假設與攻擊面 |
-| Lord Chief Justice | 首席大法官 | 法律、契約、隱私、資安與責任歸屬 |
-| Master of Royal Works | 皇家工程總監 | 技術可行性、依賴項目與最小驗證版本 |
-| Lord Chamberlain | 宮務大臣 | 品牌信任、對外敘事與使用體驗 |
-| Royal Envoy | 皇家外交大臣 | 利害關係人、盟友、反對者與協商條件 |
-| Court Jester | 宮廷弄臣 | 反方顧問、拆穿自滿與集體盲點 |
-| Astronomer Royal | 皇家天文官 | 趨勢、時機與週期判讀；占星語氣僅供娛樂 |
-| Lord Protector | 護國公 | 在使用者授權後代為提出直接裁決 |
-| Royal Chronicler | 皇家編年史官 | 整理完整議政過程並寫成皇家議政紀錄 |
+### API 成本與隱私
 
-### 宮廷勢力
+- Demo 模式完全在瀏覽器模擬，不需 key。
+- Live AI 每一幕會為你選的每位大臣各發出一次模型請求；若開啟宮廷勢力或公開交鋒，會增加一到三次請求；每幕紀錄再增加一次。
+- 「結束王朝」會多呼叫一次編年史官來寫故事；壁畫是本機 Canvas 繪製，沒有額外圖片模型呼叫。
+- API key 由瀏覽器直接傳給你選擇的供應商。Crown Council 沒有接收、代理或儲存 key 的自有伺服器。
 
-- **Queen Mother／王太后**：從王室名譽、治理與退路審查決策。
-- **Royal Consort／王室伴侶**：補上健康、家庭、團隊負荷與人的代價。
-- **Royal Favourite／皇家寵臣**：刻意極端附和，讓使用者看見回音室的危險。
-- **Lord Privy Seal／掌璽大臣**：示範壞消息如何被過度美化與過濾。
+瀏覽器儲存很方便，但不是硬體級的安全隔離。共用電腦請在 Royal Keys 清除 key。
 
-## 一次議政如何進行？
+## Features
 
-1. 選擇 **Demo** 或 **Live AI**。
-2. 選擇 AI 供應商、輸出語言與要召集的議會成員。
-3. 在 **Royal Question／御前議題** 輸入需要裁決的問題。
-4. 成員先進行彼此看不見的 **Blind Counsel／盲審陳詞**。
-5. 若啟用 **Open Debate／公開交鋒**，歧見最深的兩席會進行第二輪答辯。
-6. 若啟用 **Court Intrigue／宮廷勢力介入**，會有一位宮廷角色額外進言。
-7. **Royal Chronicler／皇家編年史官** 將全部內容整理為皇家議政紀錄。
-8. 由使用者選擇准奏、修訂、駁回或暫緩，再加蓋御璽並下載或分享皇家法令。
+- A six-act, one-tab royal script: continue the council after each act instead of ending after one question.
+- Clearly labelled speculative **Court Asides** before formal counsel, so character interpretation never masquerades as fact.
+- Blind first-round counsel, optional Court Intrigue, and optional two-voice open debate.
+- One Royal Chronicle per act, then a final literary dynasty story when the reign ends.
+- A local, downloadable European-fresco-style dynasty mural generated from the completed script, with no image-model call.
+- No-key Demo mode, plus direct browser streaming for OpenAI, Anthropic, and Google Gemini.
+- Traditional Chinese and English proceedings, responsive layouts, Royal Decree export, and share support.
 
-若只想快速得到一個有條件的裁決，可選擇 **Rule in My Stead／由護國公代為裁決**。
+## Run locally
 
-## Demo 與 Live AI
-
-### Demo 模式
-
-- 完全不需要 API key。
-- 不會呼叫外部 AI 服務。
-- 會模擬角色依序發言、衝突與最終紀錄。
-- 適合先確認產品流程、視覺與角色分工。
-
-### Live AI 模式
-
-- 支援 OpenAI、Anthropic 與 Google Gemini。
-- 每位發言成員各使用一次模型請求，皇家編年史官再使用一次；開啟公開交鋒時最多再增加兩次。
-- 回應會以串流方式逐步顯示。
-- 可在「Royal Keys／皇家金鑰」中自行修改模型 ID。
-
-目前預設模型：
-
-- OpenAI：`gpt-5-mini`
-- Anthropic：`claude-sonnet-4-6`
-- Google：`gemini-3.1-flash-lite`（預設；暫時性錯誤會自動重試）
-
-模型是否可用、帳號權限、價格與瀏覽器政策，以各供應商當下規則為準。
-
-## 免費申請 Google Gemini API key
-
-在本專案支援的三家供應商中，Google Gemini 目前是最適合零成本開始試玩的選項。Google 官方提供 **Gemini Developer API Free Tier**，而本專案預設的 `gemini-3.1-flash-lite` 也列有免費層；但免費資格、可用地區、速率限制與每日額度會依帳號、專案及 Google 當下政策而異，並不代表永久或無限免費。
-
-申請與設定方式：
-
-1. 開啟 [Google AI Studio 的 API Keys 頁面](https://aistudio.google.com/apikey)，登入 Google 帳號並接受服務條款。
-2. 初次使用者可能會由 AI Studio 自動建立預設專案與 API key；若沒有，請選擇 **Create API key**，再建立或選取一個 Google Cloud 專案。
-3. 複製新產生的 key。它通常以 `AIza` 開頭，請把它當成密碼保管。
-4. 開啟 [Crown Council 線上站](https://crown-council.arum-wu.chatgpt.site)，點選右上角 **Royal Keys／皇家金鑰**。
-5. 在 **Google Gemini** 欄位貼上 key，模型保留為 `gemini-3.1-flash-lite`，再按 **Seal & save**。
-6. 回到議政廳，選擇 **Live AI** 與 **Google**，即可召集議會。
-
-使用免費層前請注意：
-
-- Crown Council 每位議會成員會各送出一次模型請求，皇家編年史官還會再送出一次，公開交鋒最多增加兩次；想節省額度時，請減少召集人數或關閉 **Open Debate**。
-- 遇到 `429` 或 `503` 時，程式會自動重試暫時性錯誤；若免費額度已用完或服務仍在高峰，仍需稍後再試。
-- 依 [Google 官方定價說明](https://ai.google.dev/gemini-api/docs/pricing)，免費層提交的內容可能被用於改善 Google 產品。請勿輸入客戶資料、商業機密、個資或其他敏感資訊。
-- 速率與每日額度請以 [Google AI Studio 顯示的目前限制](https://ai.google.dev/gemini-api/docs/rate-limits) 為準。
-- Google 的 [API key 安全指引](https://ai.google.dev/gemini-api/docs/api-key) 建議不要在正式的前端應用程式中暴露長期金鑰。本站的 BYOK 模式適合個人試玩；請使用獨立、低風險的 key，勿公開分享，若疑似外洩請立即撤銷並重建。
-
-## API key 與隱私
-
-Live AI 使用的 API key 只儲存在目前瀏覽器的 `localStorage`，並由瀏覽器直接送往使用者選擇的官方模型供應商。本專案沒有接收、代理或保存金鑰的自有伺服器端點。
-
-請注意：瀏覽器儲存不是硬體級保險箱。建議使用有限額或受限制的 API key，不要把金鑰提交到 Git、Issue、截圖或診斷紀錄；使用共用裝置後，請在「皇家金鑰」中清除資料。
-
-模型輸出以純文字方式呈現，不使用未經清理的 HTML。
-
-## 在本機執行
-
-需求：Node.js 22.13 以上版本。
+Requirements: Node.js 22.13 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-開啟開發伺服器顯示的本機網址。正式建置與測試：
+For a production check:
 
 ```bash
 npm run build
 npm test
 ```
 
-## 專案結構
+## Project shape
 
-- `app/page.tsx`：議會角色、Demo 引擎、三家模型的瀏覽器串流與互動流程。
-- `app/globals.css`：歐洲皇室視覺系統、響應式版面與無障礙動態設定。
-- `app/layout.tsx`：網站標題、雙語說明、社群分享資訊與圖示。
-- `public/avatars/`：歐洲皇室議會角色肖像。
-- `public/og.png`：GitHub 與社群分享用的 Crown Council 主視覺。
-- `.openai/hosting.json`：Codex Sites 所需的非機密部署設定。
-- `tests/rendered-html.test.mjs`：成品輸出、金鑰路徑與開源歸屬檢查。
+- `app/page.tsx` contains the council roles, in-browser model adapters, multi-act script engine, chronicler, and mural renderer.
+- `app/globals.css` contains the responsive European royal visual system.
+- `.openai/hosting.json` contains Codex Sites deployment metadata only.
+- No database, authentication layer, or application-owned API service is required.
 
-本專案不需要資料庫、帳號系統或自有 AI 代理伺服器。
+## Open-source provenance
 
-## 開源來源與授權
+Crown Council is released under the MIT License. Copyright, licence, and provenance notices for third-party code and assets are preserved in [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-Crown Council 以 MIT License 開源。第三方程式與素材的著作權、授權聲明及來源已依法保留在 [LICENSE](LICENSE) 與 [NOTICE](NOTICE)。本版本新增與重製的範圍包括：
+This release is intentionally a single European royal world. Its interface, interaction model, accessibility, demo engine, responsive layout, and Codex Sites runtime were rebuilt for Crown Council.
 
-- 單一歐洲皇家樞密院世界觀；
-- 全新的響應式互動介面；
-- 無金鑰 Demo 引擎；
-- 繁中與英文議政輸出；
-- 安全的純文字模型輸出；
-- Codex Sites 建置與部署結構；
-- 測試、CI、貢獻規範與安全政策。
+## Contributing and security
 
-## 貢獻與安全回報
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing a change. Please report security issues through the private process in [SECURITY.md](SECURITY.md), not through a public issue.
 
-- 開始修改前請閱讀 [CONTRIBUTING.md](CONTRIBUTING.md)。
-- 安全問題請依 [SECURITY.md](SECURITY.md) 私下回報，不要在公開 Issue 貼出金鑰或漏洞細節。
+## Licence
 
-## 授權
-
-MIT，詳見 [LICENSE](LICENSE)。
+MIT. See [LICENSE](LICENSE).
